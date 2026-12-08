@@ -48,9 +48,19 @@
 H:0-2 alarm+red balance,'My AI won overnight, still lost.' C:2-word caps,mid,Bebas,red=loss/green=win. R:3-8 rules,9-14 02:00 win,15-20 03:30 crash,21-26 05:00 save,27-30 ledger,'tomorrow same time?' T:Claude,PlayHT Ryan,VN,9:16/60fps. S:ledger rolls;open on yesterday's close.
 
 ## Checks
-- Kit check (`node <kit>/cli/makefun.mjs check --kit <kit> --repo .`):
-  see report; expected same shape as v1 (transcripts_present fails until
-  the parent bundles transcripts at submit time).
+- Kit check (`node <kit>/cli/makefun.mjs check --kit <kit> --repo .`,
+  run 9 Dec ~03:08 WIB on commit 5a23deba42107b75b3993617f1be231b598ebcba):
+  5 passed, 1 failed, 15 skipped, 3 checked at submission. Passes:
+  competition_open, snapshot (5 files, 7,081 bytes), license_osi (MIT),
+  entrypoint (main.py at root, python3.13), repo_created_after_open
+  (anchor drand round 34652309 at/after opening 2026-12-08T02:03:47Z).
+  The ONLY failure is transcripts_present — no transcript bundle was
+  passed; the parent bundles transcripts at submit time. All 15 transcript
+  checks skipped for the same reason. repo_owner + source_bundle +
+  duplicate_snapshot are "checked at submission".
+- Repo: https://github.com/zetinhere/u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703-v2
+  commit 5a23deba42107b75b3993617f1be231b598ebcba (verified on origin via
+  git ls-remote).
 - grade-local: NOT runnable locally for this bounty (program/v1: "the
   server grades every entry", RULES.txt "Before you submit" step 2).
 - Local gate simulation: main.py run (rev 1 failed the 280 assert at 291
