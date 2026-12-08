@@ -1,0 +1,6 @@
+# Kit files live in the workdir for reference but are NOT part of the entry
+# snapshot (size caps) - the entry is main.py + README + LICENSE + .makefun/*
+u-jackxyz72-best-ai-shorts-formula-lock-hook-caption-8be1c703-kit/
+kit.tar.gz
+__pycache__/
+*.pyc
